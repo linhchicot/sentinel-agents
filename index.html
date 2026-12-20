@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><title>Sentinel Agents — live demo</title>
+<body style="font-family:system-ui;max-width:720px;margin:40px auto;padding:0 16px">
+<h1>🛰️ Sentinel Agents</h1><p>Multi-agent website incident system: Probe → Diagnose → Report, with baselines & human-review guardrails.</p>
+<input id=u value="https://example.com" style="width:70%;padding:8px"><button onclick="run()">Probe</button>
+<pre id=o style="background:#111;color:#0f0;padding:16px;white-space:pre-wrap"></pre>
+<script>
+async function run(){o.textContent='probing…';let u=document.getElementById('u').value,t=Date.now();
+try{let r=await fetch(u,{mode:'no-cors'});o.textContent=`[OK] ${u}\nreachable in ${Date.now()-t}ms (browser no-cors probe)\nFull agent pipeline (status/hash/TLS/diagnosis): python3 sentinel.py ${u}\nRepo: github.com/linhchicot/sentinel-agents`}
+catch(e){o.textContent='[CRITICAL] unreachable: '+e}}
+</script></body>
